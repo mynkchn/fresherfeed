@@ -36,3 +36,5 @@ Deploy the backend and frontend as separate Vercel projects:
 3. In the frontend project's environment variables, set `VITE_API_BASE_URL` to the backend deployment URL, for example `https://your-backend.vercel.app`, then redeploy the frontend.
 
 The backend allows requests from Vercel-hosted frontend origins and serves `GET /jobs` with the jobs data bundled from `data/jobs.json`.
+
+`GET /jobs` is limited to 10 requests per client IP in a rolling 60-second window. This uses in-memory storage, so on Vercel limits apply per warm serverless instance and reset when an instance restarts; use a shared store for a strict global limit.
