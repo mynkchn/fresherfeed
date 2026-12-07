@@ -26,3 +26,13 @@ The Vite app runs at `http://localhost:5173`. Copy `.env.example` to `.env.local
 ```bash
 python -m pytest -q
 ```
+
+## Deploy on Vercel
+
+Deploy the backend and frontend as separate Vercel projects:
+
+1. **Backend:** import this repository as a Vercel project. Keep the Root Directory at the repository root (`.`), leave the output directory unset, and let Vercel detect the FastAPI app from `pyproject.toml`. The root `requirements.txt` installs its Python dependencies.
+2. **Frontend:** create another Vercel project from the same repository and set its Root Directory to `frontend`. Use `npx vite build` as the build command and `dist` as the output directory.
+3. In the frontend project's environment variables, set `VITE_API_BASE_URL` to the backend deployment URL, for example `https://your-backend.vercel.app`, then redeploy the frontend.
+
+The backend allows requests from Vercel-hosted frontend origins and serves `GET /jobs` with the jobs data bundled from `data/jobs.json`.

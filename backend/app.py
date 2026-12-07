@@ -48,7 +48,7 @@ def root() -> dict:
 
 @app.get("/jobs")
 def search_jobs_endpoint(city: str = "", q: str = "", role_contains: str = "", fresher_only: bool = True) -> List[Job]:
-    role = q if q is not None else role_contains
+    role = q or role_contains
     return search_jobs(load(), city=city, role_contains=role, fresher_only=fresher_only)
     
     
